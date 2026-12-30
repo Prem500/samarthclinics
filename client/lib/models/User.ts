@@ -7,6 +7,7 @@ export interface IUser extends Document {
   email: string;
   password: string;
   role: UserRole;
+  phoneNumber?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -33,6 +34,11 @@ const UserSchema = new Schema<IUser>(
       type: String,
       enum: ["admin", "staff"],
       required: true,
+    },
+    phoneNumber: {
+      type: String,
+      trim: true,
+      sparse: true,
     },
   },
   { timestamps: true }

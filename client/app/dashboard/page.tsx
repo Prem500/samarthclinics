@@ -6,10 +6,12 @@ import { getSession } from "@/lib/session";
 import { connectDB } from "@/lib/mongodb";
 import { Booking } from "@/lib/models/Booking";
 import { ChildTherapyForm } from "@/lib/models/ChildTherapyForm";
+import { User } from "@/lib/models/User";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { DashboardTabs } from "@/components/dashboard/dashboard-tabs";
 import type { BookingItem } from "@/components/dashboard/bookings-table";
 import type { ChildTherapyFormRecord } from "@/components/dashboard/child-therapy-panel";
+import type { ManagedUser } from "@/components/dashboard/users-panel";
 
 const font = Schibsted_Grotesk({ subsets: ["latin"] });
 
@@ -29,10 +31,35 @@ export default async function DashboardPage() {
   const isAdmin = session.role === "admin";
 
   await connectDB();
-  const [docs, formDocs] = await Promise.all([
+  const [docs, formDocs, userDocs] = await Promise.all([
     Booking.find().sort({ createdAt: -1 }).limit(200).lean(),
     ChildTherapyForm.find().sort({ updatedAt: -1 }).limit(200).lean(),
+    isAdmin
+      ? User.find({ role: { $in: ["admin", "staff"] } }, { password: 0 })
+          .sort({ createdAt: -1 })
+          .lean()
+      : Promise.resolve([]),
   ]);
+
+  const initialUsers: ManagedUser[] = userDocs.map((u) => {
+    const raw = u as unknown as Record<string, unknown>;
+    const phone = typeof raw.phoneNumber === "string" ? raw.phoneNumber : "";
+    return {
+      _id: String(raw._id),
+      name:
+        typeof raw.name === "string" && raw.name
+          ? raw.name
+          : typeof raw.full_name === "string"
+            ? raw.full_name
+            : "",
+      email: typeof raw.email === "string" ? raw.email : "",
+      role: raw.role === "admin" ? "admin" : "staff",
+      phoneNumber: phone.startsWith("auto_") ? "" : phone,
+      createdAt: raw.createdAt
+        ? new Date(raw.createdAt as string | Date).toISOString()
+        : "",
+    };
+  });
 
   const initialBookings: BookingItem[] = docs.map((b) => {
     const raw = b as unknown as Record<string, unknown>;
@@ -157,6 +184,8 @@ export default async function DashboardPage() {
         <DashboardTabs
           initialBookings={initialBookings}
           initialForms={initialForms}
+          initialUsers={initialUsers}
+          currentUserId={session.userId}
           isAdmin={isAdmin}
         />
       </main>

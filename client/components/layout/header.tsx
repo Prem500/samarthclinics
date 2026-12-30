@@ -72,11 +72,11 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="/doctor-auth"
+              href="/login"
               className="flex items-center gap-1.5 rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-all hover:border-amber-600 hover:text-amber-700"
             >
               <UserCog className="h-4 w-4" />
-              Doctor Login
+              Login
             </Link>
           </nav>
 
@@ -103,12 +103,12 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="/doctor-auth"
+              href="/login"
               onClick={() => setOpen(false)}
               className="mt-2 flex items-center gap-2 py-2.5 text-stone-700 hover:text-amber-700"
             >
               <UserCog className="h-4 w-4" />
-              Doctor Login
+              Login
             </Link>
           </div>
         )}

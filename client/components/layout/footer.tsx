@@ -19,7 +19,7 @@ export default function Footer() {
             <div className="mt-5 flex gap-3">
               {[
                 { icon: Facebook, href: "https://www.facebook.com/imthepremkumarshah" },
-                { icon: Instagram, href: "https://www.instagram.com/dr._prem__prakash?igsh=aGw0dWp0eW9ucHM3" },
+                { icon: Instagram, href: "https://www.instagram.com/samarthclinic_dehri?hvrq=c2c4angzNTBsZm52" },
                 { icon: Youtube, href: "https://youtube.com/@dr.premprakash?si=E-idqyuSrDL5HAAN" },
               ].map(({ icon: Icon, href }) => (
                 <a

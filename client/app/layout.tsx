@@ -110,7 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               hasMap: "https://www.google.com/maps/dir//Physiotherapy+%26+Rehabilitation+Center+%7C+Samarth+Clinic+I+Dr+Prem+Prakash,+Canal+Rd,+Rajputana+Mohalla,+Dehri,+Bihar+821307/@24.9229161,84.1472434,14.11z/data=!4m8!4m7!1m0!1m5!1m1!1s0x398daf007d3ea459:0x46361466f3d9fa30!2m2!1d84.1773499!2d24.9071756?entry=ttu",
               sameAs: [
                 "https://www.facebook.com/imthepremkumarshah",
-                "https://www.instagram.com/dr._prem__prakash",
+                "https://www.instagram.com/samarthclinic_dehri?hvrq=c2c4angzNTBsZm52",
                 "https://youtube.com/@dr.premprakash",
               ],
               founder: { "@type": "Person", name: "Dr. Prem Prakash", jobTitle: "Senior Physiotherapist", qualifications: "Bachelor in Physiotherapy (BPT)" },

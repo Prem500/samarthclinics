@@ -53,14 +53,6 @@ export default function AboutSection() {
       description:
         "Orthopedic surgeon with expertise in pain management, joint replacement, spinal disorders, fractures & post-surgical rehabilitation. Trained in Delhi's top institutions.",
     },
-    {
-      name: "Dr. Nitish Singh",
-      role: "Physiotherapist",
-      qualification: "BPT · GNSU",
-      image: "/servicesimages/nitishkumarphysiotherapist.jpeg",
-      description:
-        "Specialist in musculoskeletal physiotherapy, Neuromuscular physio care with manual and electrotherapy.",
-    },
   ];
 
   return (
@@ -222,7 +214,7 @@ export default function AboutSection() {
           </p>
         </motion.div>
 
-        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
           {teamMembers.map((member, index) => (
             <motion.div
               key={index}

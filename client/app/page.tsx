@@ -110,9 +110,8 @@ function Hero({ onBook }: { onBook: () => void }) {
           {status && (
             <>
               <span
-                className={`h-2 w-2 rounded-full ${
-                  status.open ? "bg-emerald-500" : "bg-amber-500"
-                }`}
+                className={`h-2 w-2 rounded-full ${status.open ? "bg-emerald-500" : "bg-amber-500"
+                  }`}
               />
               {status.text}
             </>
@@ -176,11 +175,10 @@ function ServicesSection({ onBook }: { onBook: () => void }) {
                 aria-controls="treatment"
                 tabIndex={n === i ? 0 : -1}
                 onClick={() => setI(n)}
-                className={`rounded-md border px-3 py-2 text-left text-sm transition-colors lg:block lg:w-full lg:rounded-none lg:border-0 lg:border-b lg:px-0 lg:py-4 lg:text-lg ${
-                  n === i
+                className={`rounded-md border px-3 py-2 text-left text-sm transition-colors lg:block lg:w-full lg:rounded-none lg:border-0 lg:border-b lg:px-0 lg:py-4 lg:text-lg ${n === i
                     ? "border-[#17594A] font-semibold text-[#17594A]"
                     : "border-[#CFDAD6] text-[#4D6166] hover:text-[#14262B]"
-                }`}
+                  }`}
               >
                 {s.title}
               </button>
@@ -248,7 +246,7 @@ const TeamSection = () => (
       <p className={kicker}>Expert Medical Team</p>
       <h2 className={h2}>Experts Team Only</h2>
       <p className={`${lead} mx-auto`}>
-        Qualified, compassionate professionals dedicated to your complete recovery
+        Qualified and compassionate professionals dedicated to your complete recovery
         at our physiotherapy center in Dehri.
       </p>
     </div>
